@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[40,41)"
+license="Original cosmetic models and code. Requires a separate copy of Ice and Fire and Citadel."
+
+[[mods]]
+modId="triunewyverns"
+version="2.0.0"
+displayName="三相飞龙 · 方块版 Triune Wyverns"
+displayTest="IGNORE_ALL_VERSION"
+authors="Triune Wyverns"
+description='''火焰、冰霜与雷电三套双足飞龙外观。Client-side dragon skins for Ice and Fire 2.1.13.'''
+
+[[dependencies.triunewyverns]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.18.2]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.triunewyverns]]
+modId="forge"
+mandatory=true
+versionRange="[40.1.37,41)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.triunewyverns]]
+modId="iceandfire"
+mandatory=true
+versionRange="[2.1.13,2.1.14)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.triunewyverns]]
+modId="citadel"
+mandatory=true
+versionRange="[1.11.1,1.12)"
+ordering="AFTER"
+side="CLIENT"

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>三相飞龙 · 模型展厅</title>
+<style>
+:root{color-scheme:dark;--fg:#f4eadb;--weak:#abb3b8;--gold:#dbbe8a;--accent:#ea8e61;--glow:#683325;--line:rgba(234,221,199,.2)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--fg);font-size:14px;background:#0c1015;letter-spacing:.06em}
+button,select{cursor:pointer;font:inherit;color:inherit;border:none;background:none;letter-spacing:.08em}
+button{transition:color .18s,background .18s,border-color .18s;white-space:nowrap}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+button:hover,select:hover{color:#fff}
+button:disabled,select:disabled{opacity:.37;cursor:default}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#hall{width:100%;height:100dvh;min-height:340px;position:relative;isolation:isolate;display:grid;grid-template:80px minmax(0,1fr) 105px/100%;background:radial-gradient(ellipse at 54% 46%,#384047 0%,#21272e 39%,#10141a 74%,#090d12 98%)}
+#hall:before{content:"";z-index:-1;inset:0;position:absolute;pointer-events:none;background:radial-gradient(ellipse 67% 64% at 30% 49%,var(--glow),transparent 89%);opacity:.25;transition:background .6s}
+header{margin:0 3.4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px;position:relative}
+.mark{display:flex;align-items:center;gap:15px;white-space:nowrap}
+.mark svg{width:49px;height:42px;fill:var(--gold)}
+.mark b{display:block;font-family:"STZhongsong","Songti SC",SimSun,serif;letter-spacing:.25em;font-weight:500;font-size:21px}
+.mark small{display:block;letter-spacing:.29em;font:10px Georgia,serif;color:var(--gold);margin-top:5px;letter-spacing:.18em}
+nav{display:flex;position:absolute;left:50%;transform:translateX(-50%);height:100%;gap:clamp(20px,4vw,70px)}
+nav button{padding:3px 5px 0;color:var(--weak);height:100%;border-bottom:2px solid transparent;display:flex;align-items:center;gap:8px;font-size:16px}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+nav button svg{width:22px;height:22px}
+#tools{display:flex;gap:10px}
+.icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);color:#c7cacc}
+.icon:hover,.icon[aria-pressed=true]{color:var(--gold);border-color:#d6bb866b;background:#caa35916}
+main{position:relative;overflow:hidden;min-height:0}
+#world{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#world:active{cursor:grabbing}
+#title{position:absolute;left:3.5vw;top:6.4%;pointer-events:none;text-shadow:0 2px 12px #0b0d10}
+#title small{font:12px Georgia,serif;letter-spacing:.29em;color:var(--accent)}
+h1{font:500 clamp(36px,4.15vw,74px)/1.22 'STZhongsong','Songti SC',SimSun,serif;margin:9px 0 10px;letter-spacing:.17em}
+#meaning{display:flex;align-items:center;gap:13px;color:#e0d1b9;font-size:13px;letter-spacing:.31em}
+#meaning:before{content:"";display:inline-block;width:28px;height:1px;background:var(--accent)}
+#config{position:absolute;bottom:20px;left:3.5vw;display:flex;flex-direction:column;gap:11px}
+#config .label{font-size:12px;color:#ccced0;letter-spacing:.15em;text-shadow:0 1px 4px #000}
+#variant{color:#fff;margin-left:8px}
+#chips{display:flex;align-items:center;gap:15px;min-height:29px;padding-left:4px}
+#chips button{width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#ffffff68,#ffffff01 39%,#0004 98%),var(--pigment);box-shadow:0 0 0 1px #ffffff45}
+#chips button[aria-pressed=true]{box-shadow:0 0 0 3px #161e23,0 0 0 4px #f4e0b8}
+#chips button:not(:disabled):hover{transform:scale(1.12)}
+#right{position:absolute;right:3.4vw;bottom:20px;display:flex;gap:10px;align-items:center}
+select{border:1px solid var(--line);background:#12181ccb;border-radius:6px;padding:10px 14px;color:#dfdacd;min-width:95px}
+option{color:#eee6da;background:#1b2228}
+#err,#loading{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);text-align:center;line-height:1.9;color:#e4cfa5;pointer-events:none}
+#loading:before{content:"";display:block;margin:0 auto 18px;width:26px;height:26px;border-radius:50%;border:2px solid #dfd2bc2b;border-top-color:var(--gold);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{border-top:1px solid var(--line);margin:0 3.4vw;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+#views{display:flex;align-items:center;gap:5px}
+#views button{font-size:14px;color:#c5cbd0;padding:9px 22px;border-radius:4px;border:1px solid transparent}
+#views button[aria-pressed=true]{color:#ffe3b5;border-color:#dcc4946e;background:#ba995728}
+#views button:hover{color:#ffedc9}
+#hint{font-size:11px;color:#a2a9ae;letter-spacing:.135em;display:flex;align-items:center;gap:13px}
+#hint i{height:3px;width:3px;border-radius:50%;background:#b39b79}
+#zoom{display:flex;align-items:center;gap:10px;position:absolute;right:3.4vw;top:6%}
+#zoom button{width:32px;height:32px}
+#percent{color:#d5d6d5;font:13px Georgia,serif;min-width:37px;text-align:center}
+@media(max-width:850px){#hall{grid-template-rows:68px minmax(0,1fr) 91px}.mark{gap:8px}.mark b{font-size:16px}.mark small{font-size:8px}.mark svg{width:33px}.icon{width:34px;height:34px}nav{gap:17px}nav button{font-size:14px;padding:0;gap:4px}nav button svg{width:17px}#zoom{gap:5px}#config{bottom:9px}#right{bottom:12px}select{font-size:12px;padding:8px;min-width:auto}}
+@media(max-width:620px){#hall{grid-template-rows:59px minmax(0,1fr) 86px}.mark{display:none}nav{position:static;transform:none;gap:17px}#tools{gap:6px}#views{width:100%;justify-content:space-between;gap:0}#views button{flex:1;padding:8px 3px;font-size:13px}#config{bottom:63px}#right{left:3.4vw;right:auto;bottom:9px;gap:8px}#title{top:4.5%}#title small{font-size:10px}#meaning{font-size:12px}#zoom{top:4.5%}#hint{font-size:10px;gap:8px}#full{display:none}}
+@media(max-height:570px){#hall{grid-template-rows:52px minmax(0,1fr) 52px}#hint,.mark small,#meaning{display:none}#title{top:9px}h1{font-size:29px}#config{bottom:11px}#right{left:auto;right:3.4vw}#zoom{top:9px}}
+</style>
+</head>
+<body>
+<div id="hall">
+<header>
+<div class="mark"><svg viewBox="0 0 72 60" aria-hidden="true"><path d="M35 55 21 28 6 18l17 5-8-10L2 6l19 4 11 14 3 11-9-6zm2 0 14-27 15-10-17 5 8-10 13-7-19 4-11 14-3 11 9-6zM36 29l-4-10-5-7 7 4 2-12 2 12 7-4-5 7z"/></svg><div><b>三相飞龙</b><small>TRIUNE WYVERNS</small></div></div>
+<nav aria-label="元素">
+<button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2c2 6-5 7-3 11-2-1-2-3-2-4-7 9 1 13 5 13s10-3 6-13c0 3-1 4-2 4 1-6-2-9-4-11ZM12 14c0 3-4 5 0 8 3-2 3-5 0-8Z"/></svg>火龙</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20m-3-3 3-2 3 2M9 5l3 2 3-2M3.3 7l17.4 10M4 10.5l3.7-1.1-.3-3.7M20 13.5l-3.7 1.1.3 3.7M3.3 17 20.7 7M4 13.5l3.7 1.1-.3 3.7M20 10.5l-3.7-1.1.3-3.7"/></svg>冰龙</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>雷龙</button>
+</nav>
+<div id="tools">
+<button id="rotate" class="icon" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M18 8c3 1 4 2 4 4 0 3-5 5-10 5S2 15 2 12s4-5 10-5h2M11 4l3 3-3 3"/></svg></button>
+<button id="reset" class="icon" title="复位视角" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+<button id="full" class="icon" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5M4 4l5 5m6 6 5 5m0-16-5 5M9 15l-5 5"/></svg></button>
+</div>
+</header>
+<main>
+<canvas id="world" aria-label="可拖动旋转的三维飞龙模型"></canvas>
+<div id="title"><small id="label">01　/　IGNIS</small><h1 id="name">烬冠</h1><div id="meaning">火焰双足飞龙</div></div>
+<div id="zoom"><button class="icon" aria-label="缩小" id="minus"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span id="percent">100%</span><button class="icon" aria-label="放大" id="plus"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button></div>
+<div id="loading">正在装载模型</div><div id="err" hidden></div>
+<div id="config"><div class="label">鳞色<span id="variant"></span></div><div id="chips" role="group" aria-label="鳞色"></div></div>
+<div id="right">
+<select id="sex" aria-label="性别"><option value="1">雄龙</option><option value="0">雌龙</option></select>
+<select id="age" aria-label="形态"><option value="5">五阶</option><option value="4">四阶</option><option value="3">三阶</option><option value="2">二阶</option><option value="1">一阶</option></select>
+<select id="armor" aria-label="龙甲材质"><option value="0">无龙甲</option><option value="1">铁龙甲</option><option value="2">金龙甲</option><option value="3">钻石龙甲</option><option value="4">银龙甲</option><option value="5">炎龙钢甲</option><option value="6">冰龙钢甲</option><option value="7">铜龙甲</option><option value="8">雷龙钢甲</option></select>
+</div>
+</main>
+<footer>
+<div id="views" role="group" aria-label="模型视图"><button aria-pressed="true">伏地</button><button>展翼</button><button>怒吼</button><button>头部</button><button>颅骨</button></div>
+<div id="hint">拖动旋转<i></i>滚轮缩放<i></i>右键平移<i></i>双击复位</div>
+</footer>
+</div>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const models=/*MESH*/;
+const isPixel=!!models[0].painted;
+const creatures=[
+["烬冠","火焰","IGNIS","#ef946a","#7c3c2a",["赤焰","苍苔","古铜","烟灰"],["#a64730","#52765a","#b27441","#756b6a"]],
+["霜冕","冰霜","GLACIES","#a1e5f5","#255777",["冰蓝","霜白","蓝宝石","秘银"],["#719bad","#d1dad5","#395f99","#959aaa"]],
+["掣电","雷霆","FULGUR","#eec475","#44375e",["靛雷","紫晶","赤铜","曜黑"],["#4d536b","#794f7b","#a15a38","#302e39"]]
+];
+const alloy=["ffffff","c7c9c7","edb64f","5ad4dc","dce8f6","ac473e","5685b8","bd7854","805aa5"];
+const nav=[...document.querySelectorAll('nav button')],tabs=[...document.querySelectorAll('#views button')];
+const err=e=>{$('loading').hidden=true;$('err').hidden=false;$('err').textContent="无法显示模型，请使用支持 WebGL 2 的浏览器并启用硬件加速。";console.error(e)};
+window.addEventListener('error',e=>err(e.error));
+window.addEventListener('unhandledrejection',e=>err(e.reason));
+const canvas=$('world'),gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+if(!gl)throw Error("WebGL2");
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],normal=a=>{let d=Math.hypot(...a)||1;return a.map(v=>v/d)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const cos=Math.cos,sin=Math.sin,clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const basis=dir=>{let b=normal(dir),r=normal(cross([0,-1,0],b)),u=normal(cross(b,r));return [r,u,b]};
+function shaderProgram(v,f){
+ const sh=(type,s)=>{let obj=gl.createShader(type);gl.shaderSource(obj,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(obj);
+ if(!gl.getShaderParameter(obj,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(obj));return obj};
+ let pg=gl.createProgram(),vs=sh(gl.VERTEX_SHADER,v),fs=sh(gl.FRAGMENT_SHADER,f);
+ gl.attachShader(pg,vs);gl.attachShader(pg,fs);gl.linkProgram(pg);
+ if(!gl.getProgramParameter(pg,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pg));gl.deleteShader(vs);gl.deleteShader(fs);
+ return pg;
+}
+const maturation=[0,.43,.59,.74,.88,1];
+const growCode=`
+layout(location=5)in float horn;
+uniform vec3 pivots[2];
+uniform float maturity;
+vec3 mature(vec3 v){if(horn<.5)return v;return mix(pivots[int(horn)-1],v,maturity);}
+`;
+const mainVS=growCode+`
+layout(location=0)in vec3 pos;
+layout(location=1)in vec3 normal;
+layout(location=2)in vec2 tex;
+layout(location=3)in vec3 color;
+layout(location=4)in vec4 extra;
+uniform mat4 projection,lightSpace;
+uniform vec3 metal;
+out vec3 N,albedo,Q;
+out vec4 prop;
+out vec2 st;
+void main(){
+ vec4 p=vec4(mature(pos/256.),1.);
+ st=tex;N=normal;prop=extra;
+ albedo=color*(extra.w*255.>1.5?metal:vec3(1.));
+ Q=(lightSpace*p).xyz*.5+.5;
+ gl_Position=projection*p;
+}
+`;
+const mainFS=`
+uniform sampler2D skin;
+uniform highp sampler2D shadowMap;
+uniform vec3 eye,sun;
+in vec3 N,albedo,Q;
+in vec4 prop;
+in vec2 st;
+out vec4 fragColor;
+float visibility(float incidence) {
+ float v=0.;
+ for(int i=0;i<12;i++){
+  float a=float(i)*2.39996;
+  vec2 dp=sqrt(float(i)+.15)*.9*vec2(cos(a),sin(a))/vec2(textureSize(shadowMap,0));
+  float z=texture(shadowMap,Q.xy+dp).r;
+  v+=smoothstep(-.0005,.0005,z-Q.z+.0012-.0008*incidence);
+ }
+ return v/12.;
+}
+void main(){
+ vec4 tex=texture(skin,st);
+ if(tex.a<.51)discard;
+ vec3 n=normalize(N+vec3(0.,.0001,0.));
+ if(dot(n,eye)<0.)n=-n;
+ float occ=prop.y;
+ float gloss=prop.z;
+ float d=dot(n,sun);
+ float sky=.235+.2*max(0.,-n.y);
+ float vis=visibility(max(0.,d));
+ float edge=pow(1.-clamp(dot(n,eye),0.,1.),3.);
+ float back=max(0.,dot(n,normalize(vec3(-.46,-.56,.75))));
+ float spec=pow(max(0.,dot(n,normalize(eye+sun))),mix(19.,94.,gloss));
+ vec3 warm=vec3(1.35,1.15,.94),cool=vec3(.81,1.,1.24);
+ vec3 base=pow(max(albedo*tex.rgb,vec3(.001)),vec3(2.2));
+ vec3 col=base*(sky*cool+warm*(.05+max(0.,d))*vis+.13*back*cool);
+ col+=warm*(.006+.071*gloss)*spec*vis*occ;
+ col+=cool*edge*back*(.071+.13*gloss)*occ*(.49+.69*tex.r);
+ col+=base*prop.x*1.76;
+ if(prop.w>.002&&prop.w<.006)col+=base*max(0.,-d)*.47;
+ fragColor=vec4(pow(1.12*col,vec3(.45455)),1.);
+}
+`;
+const shadow=shaderProgram(growCode+`
+layout(location=0)in vec3 pos;
+layout(location=2)in vec2 tex;
+uniform mat4 lightSpace;
+out vec2 st;
+void main(){gl_Position=lightSpace*vec4(mature(pos/256.),1.);st=tex;}
+`,`in vec2 st; uniform sampler2D skin; void main(){if(texture(skin,st).a<.51)discard;}`);
+const main=shaderProgram(mainVS,mainFS);
+const uniform=(p,n)=>gl.getUniformLocation(p,n);
+let kind=0,variant=0,mode=0,factor=1,offX=0,offY=0,az=.8,el=.23,rotation=false;
+let vbo=gl.createBuffer(),ibo=gl.createBuffer(),texture=gl.createTexture(),meshData,all,renderCount=0;
+gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
+gl.enable(gl.DEPTH_TEST);
+const sz=Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)),fb=gl.createFramebuffer(),zTexture=gl.createTexture();
+gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,zTexture);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,sz,sz,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,zTexture,0);
+gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error("depth target");
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+const ext=gl.getExtension("EXT_texture_filter_anisotropic");
+function attribute(id,len,dtype,normalized,byte){
+ gl.enableVertexAttribArray(id);gl.vertexAttribPointer(id,len,dtype,normalized,72,byte)
+}
+function bind(){
+ attribute(0,3,gl.SHORT,false,20+mode*10);
+ attribute(1,3,gl.BYTE,true,26+mode*10);
+ attribute(2,2,gl.UNSIGNED_SHORT,true,0);
+ attribute(3,3,gl.UNSIGNED_BYTE,true,4+variant*3);
+ attribute(4,4,gl.UNSIGNED_BYTE,true,16);
+ attribute(5,1,gl.UNSIGNED_BYTE,false,70);
+}
+const sun=normal([.53,-.85,-.44]);
+let ready=false,lightMat,pts,dirty=false,span=60,center=[0,0,0];
+function matrix(axes,c,width,height,depth,x=0,y=0){
+ let [r,u,b]=axes;
+ let rows=[r.map(v=>v*2/width),u.map(v=>v*2/height),b.map(v=>-v/depth)];
+ let o=new Float32Array(16);
+ for(let i=0;i<3;i++){
+  for(let j=0;j<3;j++)o[4*j+i]=rows[i][j];
+  o[12+i]=-dot(c,rows[i])+[x,y,0][i];
+ }
+ o[15]=1;return o
+}
+function bounds(axes,subset=pts){
+ let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<subset.length;i+=3){
+   for(let j=0;j<3;j++){
+    let a=axes[j],v=a[0]*subset[i]+a[1]*subset[i+1]+a[2]*subset[i+2];
+    if(v<lo[j])lo[j]=v;if(v>hi[j])hi[j]=v;
+   }
+ }
+ let lengths=hi.map((v,i)=>Math.max(.1,v-lo[i])),mid=hi.map((v,i)=>(v+lo[i])*.5);
+ let c=[0,1,2].map(i=>mid[0]*axes[0][i]+mid[1]*axes[1][i]+mid[2]*axes[2][i]);
+ return [c,lengths]
+}
+function choose(){
+ if(!meshData)return;
+ const ranges=models[kind].ranges,stage=Number($('age').value),male=Number($('sex').value),arm=Number($('armor').value);
+ let list=[],size=0;
+ for(let [r,age,flags,start,len] of ranges){
+  if(stage<age)continue;
+  if(mode===4){
+   if(!(flags&1)||(r!==8&&r!==10))continue;
+  }else if(r===8||r===3&&!male||r===9&&male||r>=4&&r<=7&&!arm)continue;
+  let patch=all.subarray(start,start+len);list.push(patch);size+=len;
+ }
+ const ids=new Uint16Array(size);
+ let off=0;
+ for(let patch of list){ids.set(patch,off);off+=patch.length}
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ids,gl.STATIC_DRAW);renderCount=size;
+ const distinct=[...new Set(ids)],shorts=new Int16Array(meshData.buffer,0,models[kind].count*36);
+ pts=new Float32Array(distinct.length*3);
+ for(let i=0;i<distinct.length;i++){
+  const s=distinct[i]*36+10+mode*5;
+  pts[3*i]=shorts[s]/256;pts[3*i+1]=shorts[s+1]/256;pts[3*i+2]=shorts[s+2]/256;
+ }
+ bind();
+ const axes=basis(sun),[c,d]=bounds(axes),lw=1.06*Math.max(d[0],d[1]);
+ lightMat=matrix(axes,c,lw,lw,d[2]*.56+.2);
+ for(const pg of [main,shadow]){
+   gl.useProgram(pg);
+   gl.uniform1f(uniform(pg,"maturity"),maturation[stage]);
+   gl.uniform3fv(uniform(pg,"pivots[0]"),models[kind].centers[mode]);
+ }
+ gl.useProgram(shadow);
+ gl.uniformMatrix4fv(uniform(shadow,'lightSpace'),false,lightMat);
+ gl.uniform1i(uniform(shadow,'skin'),0);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+ gl.viewport(0,0,sz,sz);gl.clear(gl.DEPTH_BUFFER_BIT);
+ gl.drawElements(gl.TRIANGLES,renderCount,gl.UNSIGNED_SHORT,0);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ ready=true;dirty=true;
+}
+function direction(){return [sin(az)*cos(el),-sin(el),-cos(az)*cos(el)]}
+function fit(){
+ if(!pts)return;
+ let axes=basis(direction()),[c,d]=bounds(axes),ratio=canvas.width/canvas.height;
+ span=Math.max(d[0],d[1]*ratio)*1.14;
+ center=c;
+ if(mode===3){center=[0,kind===1?6.65:5.55,-23.1];span=Math.max(27,19*ratio)}
+ if(mode===4){span*=1.04}
+ if(ratio<.91)span*=1.09;
+ dirty=true;
+}
+function reset(){
+ [az,el]=[[.827,.23],[.41,.91],[.74,.16],[.82,.135],[.91,.245]][mode];
+ factor=1;offX=offY=0;fit();$('percent').textContent="100%";
+}
+function resize(){
+ let dpi=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpi));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpi));
+ fit()
+}
+function draw(){
+ if(!ready||!dirty)return;
+ const w=canvas.width,h=canvas.height,cam=direction(),a=basis(cam);
+ const lens=span/factor;
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(main);
+ gl.uniformMatrix4fv(uniform(main,'projection'),false,matrix(a,center,lens,lens*h/w,200,offX,offY));
+ gl.uniformMatrix4fv(uniform(main,'lightSpace'),false,lightMat);
+ gl.uniform1i(uniform(main,'skin'),0);gl.uniform1i(uniform(main,'shadowMap'),1);
+ gl.uniform3fv(uniform(main,'eye'),cam);gl.uniform3fv(uniform(main,'sun'),sun);
+ const hex=alloy[$('armor').value];gl.uniform3fv(uniform(main,'metal'),[0,2,4].map(i=>parseInt(hex.substr(i,2),16)/255));
+ gl.drawElements(gl.TRIANGLES,renderCount,gl.UNSIGNED_SHORT,0);dirty=false;
+}
+let token=0;
+function press(group,i){group.forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'))}
+function dye(v){
+ variant=v;press([...$('chips').children],v);$('variant').textContent=creatures[kind][5][v];
+ if(ready){bind();dirty=true;if(isPixel)changePigment(kind,v)}
+}
+function upload(img){
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+ if(!isPixel)gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,isPixel?gl.NEAREST:gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,isPixel?gl.NEAREST:gl.LINEAR);
+ if(ext&&!isPixel)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+}
+async function changePigment(i,v){
+ let img=new Image();img.src='data:image/png;base64,'+(v?models[i].painted[v-1]:models[i].texture);
+ let expected=token;
+ await img.decode();
+ if(i!==kind||v!==variant||token!==expected)return;
+ upload(img);dirty=true;
+}
+async function load(i){
+ let session=++token;
+ ready=false;$('loading').hidden=false;kind=i;
+ let [name,element,latin,accent,glow,labels,colors]=creatures[kind];
+ document.documentElement.style.setProperty('--accent',accent);
+ document.documentElement.style.setProperty('--glow',glow);
+ $('name').textContent=name;$('meaning').textContent=element+'双足飞龙';
+ $('label').textContent="0"+(i+1)+'　/　'+latin;
+ press(nav,i);$('chips').replaceChildren();
+ for(let j=0;j<4;j++){
+  const b=document.createElement('button');b.style.setProperty('--pigment',colors[j]);
+  b.title=b.ariaLabel=labels[j];b.disabled=mode===4;b.onclick=()=>dye(j);$('chips').appendChild(b);
+ }
+ dye(0);
+ let img=new Image();img.src='data:image/png;base64,'+models[i].texture;
+ await img.decode();
+ if(session!==token)return;
+ upload(img);
+ const binary=atob(models[i].mesh),data=new Uint8Array(binary.length);
+ for(let j=0;j<binary.length;j++)data[j]=binary.charCodeAt(j);
+ const n=models[i].count*72;
+ meshData=data;all=new Uint16Array(data.buffer,n);
+ gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,n),gl.STATIC_DRAW);
+ choose();reset();draw();$('loading').hidden=true;
+ if(isPixel&&variant)await changePigment(i,variant);
+}
+function view(i){
+ mode=i;press(tabs,i);
+ $('config').style.visibility=i===4?'hidden':'visible';
+ $('sex').disabled=$('armor').disabled=i===4;
+ for(let b of $('chips').children)b.disabled=i===4;
+ if(ready){choose();reset()}
+}
+function auto(b){rotation=b;$('rotate').setAttribute('aria-pressed',String(rotation))}
+function zoom(f){factor=clamp(factor*f,.43,6.5);$('percent').textContent=Math.round(factor*100)+'%';dirty=true}
+nav.forEach((b,i)=>b.onclick=()=>load(i));tabs.forEach((b,i)=>b.onclick=()=>view(i));
+for(const n of ['sex','age','armor'])$(n).onchange=()=>{if(ready)choose()};
+$('rotate').onclick=()=>auto(!rotation);
+$('reset').onclick=()=>{auto(false);reset()};
+$('full').onclick=async()=>{try{if(!document.fullscreenElement)await $('hall').requestFullscreen();else await document.exitFullscreen()}catch(e){console.warn(e)}};
+$('plus').onclick=()=>zoom(1.23);$('minus').onclick=()=>zoom(1/1.23);
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0013))};
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.ondblclick=()=>{auto(false);reset()};
+let touch=new Map(),panning=false;
+canvas.onpointerdown=e=>{auto(false);canvas.setPointerCapture(e.pointerId);touch.set(e.pointerId,[e.clientX,e.clientY]);panning=e.button!==0||e.shiftKey};
+canvas.onpointermove=e=>{
+ if(!touch.has(e.pointerId))return;
+ const xy=touch.get(e.pointerId),x=e.clientX,y=e.clientY,dx=x-xy[0],dy=y-xy[1];
+ if(touch.size>1){
+   let other=[...touch.entries()].find(row=>row[0]!==e.pointerId)[1];
+   zoom(Math.hypot(x-other[0],y-other[1])/Math.max(1,Math.hypot(xy[0]-other[0],xy[1]-other[1])));
+ }else if(panning){offX+=2*dx/canvas.clientWidth;offY-=2*dy/canvas.clientHeight}
+ else{az+=dx*.007;el=clamp(el+dy*.006,-1.53,1.53)}
+ touch.set(e.pointerId,[x,y]);dirty=true;
+};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>touch.delete(e.pointerId);
+window.addEventListener("resize",resize);
+let last=0;
+function tick(time){
+ if(rotation&&ready){az+=.00018*Math.min(50,time-last);dirty=true}
+ last=time;draw();requestAnimationFrame(tick);
+}
+resize();view(0);load(0);requestAnimationFrame(tick);
+</script>
+</body></html>
