@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
-import java.nio.FloatBuffer;
 import java.util.Arrays;
 import java.util.IdentityHashMap;
 
@@ -26,8 +25,7 @@ final class SkinMesh {
     private final float[] breathColor;
     private final Joint[] rig;
     private final Section[] sections;
-    private final float[] view = new float[16];
-    private final FloatBuffer viewBuffer = FloatBuffer.wrap(view);
+    private final float[] view = new float[12];
     private final float[] result;
 
     SkinMesh(TabulaModel model, String kind) throws IOException {
@@ -359,8 +357,12 @@ final class SkinMesh {
     void draw(PoseStack pose,VertexConsumer out,int light,int overlay,float r,float g,float b,float alpha,
               int stage,boolean eyes,boolean male,boolean bones,int[] armor,boolean dead,
               float fold,float lift,float contact,float sleeping,int variant,boolean trophy,boolean mounted,float breath) {
-        pose.m_85850_().m_85861_().m_162229_(viewBuffer);
-        for(int i=0;i<12;i++)if ((i&3)!=3)view[i]*=.0625f;
+        // JOML indexes by column, row. Our affine rows use model pixels, except for
+        // the translation column which is already in world units.
+        var m = pose.m_85850_().m_252922_();
+        view[0]=m.m00()/16; view[1]=m.m10()/16; view[2]=m.m20()/16; view[3]=m.m30();
+        view[4]=m.m01()/16; view[5]=m.m11()/16; view[6]=m.m21()/16; view[7]=m.m31();
+        view[8]=m.m02()/16; view[9]=m.m12()/16; view[10]=m.m22()/16; view[11]=m.m32();
         float scale2=view[0]*view[0]+view[1]*view[1]+view[2]*view[2];
         float dist2=view[3]*view[3]+view[7]*view[7]+view[11]*view[11];
         int detail=trophy?0:(dist2>330*330*scale2?2:dist2>151*151*scale2?1:0);

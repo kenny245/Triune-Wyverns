@@ -17,10 +17,9 @@ def digest(path):
 
 def release_files(pixel):
     folder = OUT / ("Minecraft" if pixel else "Realism")
-    files = [folder / "请先读我.md"]
-    for extension in ("*.jar", "*.html"):
-        (single,) = folder.glob(extension)
-        files.append(single)
+    from build import artifact
+    (viewer,) = folder.glob("*.html")
+    files = [folder / "请先读我.md", artifact(pixel), viewer]
     if pixel:
         for sub,pattern,expected in [
             ("Blockbench","*.bbmodel",9), ("GLB","*.glb",3), ("Textures","*.png",12)
@@ -40,7 +39,8 @@ def source_files():
         files.extend((ROOT / folder).glob("*.py"))
     files.append(ROOT / "atelier/viewer.html")
     files.extend(ROOT / "tools" / item for item in ("build.py","rig.py","package_release.py"))
-    files.extend((ROOT / "src/main/java").rglob("*.java"))
+    for folder in ("src/main/java","src/test/java"):
+        files.extend((ROOT / folder).rglob("*.java"))
     files.extend(ROOT / "models/maps" / f"{kind}_height.png" for kind in KINDS)
     for folder in ("src/main/resources","block/resources"):
         base = ROOT / folder

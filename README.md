@@ -1,13 +1,16 @@
 # 三相飞龙 · Triune Wyverns
 
-**Minecraft Java 1.18.2（Forge）纯客户端冰火传说龙类外观重制模组。**  
+**《冰火传说》纯客户端外观模组 · Minecraft Java 1.20.1 / Forge 47.x · v2.1.0**
+
 以三种独立设计的单头双足飞龙——火龙「烬冠」、冰龙「霜冕」、雷龙「掣电」——替换《冰火传说》（Ice and Fire）的火龙、冰龙、雷龙以及摆放的龙头骨。零 Mixin、不改存档、不增减实体或物品，原有骑乘、战斗、驯服、成长与联机逻辑保持不变。
 
-> *Client-side cosmetic wyvern overhaul for Ice and Fire: Dragons (MC 1.18.2 / Forge 40.3.12). Replaces Fire, Ice, and Lightning dragons and placed dragon skulls with three distinct bipedal wyvern models in both **Minecraft Block Edition** and **Realism Edition**, without Mixins or save-format changes.*
+> *Client-side cosmetic wyvern overhaul for Ice and Fire: Dragons (MC 1.20.1 / Forge 47.x). Replaces Fire, Ice, and Lightning dragons and placed dragon skulls with three distinct bipedal wyvern models in both **Minecraft Block Edition** and **Realism Edition**, without Mixins or save-format changes.*
 
 ---
 
-## 实机效果预览（Minecraft 方块版 · 原生光照无光影）
+## 外观预览
+
+游戏截图来自 1.18.2 方块版，使用原生光照。1.20.1 沿用同一套网格与贴图。
 
 ![三龙同屏实机对比：火龙「烬冠」、冰龙「霜冕」、雷龙「掣电」](docs/screenshots/mc-three-wyverns.png)
 
@@ -25,20 +28,18 @@
 
 ---
 
-## 下载与两个版本
+## 安装与卸载
 
-成品 JAR、离线 WebGL 2 3D 展厅、Blockbench / Blender / GLB 可编辑工程与校验清单均发布在 **[GitHub Releases (v2.0.0)](https://github.com/kenny245/Triune-Wyverns/releases/tag/v2.0.0)**：
+1. 使用 **Minecraft Java 1.20.1** 和 **Java 17**。客户端测试使用 [Forge 47.4.28](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)、[Ice and Fire 2.1.13 beta 5](https://modrinth.com/mod/ice-and-fire-dragons/version/EzN8KQYF) 和 [Citadel 2.6.3](https://modrinth.com/mod/citadel/version/lTAAe4sZ)。
+2. 关闭游戏，移除旧版三相飞龙，保留冰火传说和 Citadel。下面两款 JAR **只选一个**放进客户端实例的 `mods` 文件夹。两版的模组 ID 均为 `triunewyverns`。
+3. 服务端无需安装三相飞龙。卸载时关闭游戏并移除本模组的 JAR 即可。
 
-| 版本 | 特点 | 游戏客户端文件 | 离线 3D 预览与工程包 |
-| --- | --- | --- | --- |
-| **Minecraft 方块版（推荐日常游玩）** | 512 × 512 像素贴图、真镂空方块颅骨、贴合原版画风；1440×810 纯原版 Forge 下三龙五阶同屏约 143 FPS | `TriuneWyverns-MC-2.0.0-forge-1.18.2.jar` | `TriuneWyverns-MC-3D.html` · `三相飞龙-方块版.zip`（含 Blockbench / GLB / 12 张贴图） |
-| **写实版** | 高面数写实雕塑网格、顶点色多变体染色、3 档距离 LOD | `TriuneWyverns-2.0.0-forge-1.18.2.jar` | `TriuneWyverns-3D.html` · `三相飞龙-写实版.zip`（含 Blender 5.2 场景与 GLB） |
+| 版本 | 特点 | 1.20.1 构建产物 |
+| --- | --- | --- |
+| **Minecraft 方块版** | 512 × 512 像素贴图、镂空方块颅骨，适合原版画风 | `dist/Minecraft/TriuneWyverns-MC-2.1.0-forge-1.20.1.jar` |
+| **写实版** | 高面数雕塑网格、顶点染色、三档距离 LOD | `dist/Realism/TriuneWyverns-2.1.0-forge-1.20.1.jar` |
 
-### 安装与卸载
-
-1. 确认环境为 **Minecraft Java 1.18.2 / Forge 40.3.12（Java 17）**，已安装 **Ice and Fire 2.1.13** 与 **Citadel 1.11.3**。
-2. 关闭游戏，**只选一个版本**的 JAR 放入客户端实例的 `mods` 目录，保留冰火传说和 Citadel 原文件。两版使用相同模组 ID（`triunewyverns`），**不要同时安装**。
-3. 服务端与世界存档无需安装本项目；关闭游戏后取出 JAR 即可完全还原。
+[GitHub Releases](https://github.com/kenny245/Triune-Wyverns/releases) 中的 [v2.0.0](https://github.com/kenny245/Triune-Wyverns/releases/tag/v2.0.0) 提供 **1.18.2** 的游戏 JAR、离线 3D 展厅和可编辑工程。使用 1.20.1 时请核对文件名末尾的 `forge-1.20.1.jar`，也可以按下文自行构建。
 
 ### 技术特性
 
@@ -53,6 +54,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | `src/main/java/wyverns` | Forge 客户端入口、渲染器、关节变换、翼膜插值和头骨 |
+| `src/test/java/wyverns` | 使用游戏顶点缓冲区验证龙身与头骨的关节绑定和空间变换 |
 | `src/main/resources` | 已烘焙的写实网格（`.twm`）、贴图和模组描述 |
 | `block` | Minecraft 方块版的分块造型、像素调色板、游戏资源和 Blockbench 导出器 |
 | `atelier` | 原创写实雕塑、程序化纹理、展示动作、GLB、Blender 场景和离线展厅 |
@@ -63,20 +65,39 @@
 
 ## 从已烘焙资源构建
 
-使用已安装的 Forge 1.18.2 生产环境和 SRG 类名编译。需要 Python 3.12+、NumPy、JDK 17 和本地游戏库。项目按 `MC_HOME`、`MC_PROFILE`、`IAF_JAR`、`CITADEL_JAR` 与 `JAVA17_HOME` 读取可选路径。默认在项目上一级的 `.minecraft` 内寻找同时具有上述两个依赖的 1.18.2 实例。Forge 库目录按 40.3.12 和 20220404.173914 组织，切换游戏版本需要重新核对 API。依赖 JAR 由使用者另备，不随源码发布。
+仓库已包含两版网格和贴图。编译只需要 Python 3.11+、JDK 17 和安装好前置模组的 Forge 1.20.1 客户端。先启动一次游戏，让启动器准备好游戏库和 SRG 文件（`1.20.1-20230612.114412`）。脚本只读本地依赖。
+
+项目默认在上一级目录的 `.minecraft` 中查找实例。可按实际情况设置以下变量，尤其是自定义实例名或同时安装多个 Forge 版本时。
+
+| 环境变量 | 用途 |
+| --- | --- |
+| `MC_HOME` | 含 `libraries` 和 `versions` 的游戏根目录 |
+| `MC_PROFILE` | `versions` 下的实例文件夹名称，例如 `1.20.1-forge-47.4.28` |
+| `IAF_JAR`、`CITADEL_JAR` | 两个前置模组的完整文件路径。默认先查实例的 `mods`，再查游戏根目录的 `mods` |
+| `JAVA17_HOME` | JDK 17 根目录。未指定时查找 `JAVA_HOME` 和 `PATH` |
+
+```sh
+python -B tools/build.py --test
+```
+
+默认编译两版。只构建方块版可加 `--block`，只构建写实版可加 `--sculpt`。`--test` 会在独立 JVM 中读取每个成品 JAR，检查三种龙及其头骨的顶点坐标、旋转、缩放和平移。省略该选项可跳过测试。
+
+### 客户端检查
+
+方块版和写实版均在 Forge 47.4.28 搭配 Citadel 2.6.3、Forge 47.2.0 搭配 Citadel 2.6.1 的客户端上测试，冰火传说均为 2.1.13 beta 5。
+
+在游戏里对照幼龙、成年龙和骷髅，检查不同鳞色、穿甲、飞行及地面和挂墙头骨。按 F3+T 后，日志中应再次出现来自 `TriuneWyverns` 的三条 `Bound … skin to 49 animated joints`。如果出现 `Could not bind dragon skin`，对应龙种会退回冰火传说原渲染器。
+
+Ice and Fire 2.1.13 beta 5 的 `LayerDragonEyes` 仍尝试读取大写的 `_Ground`，在仅安装它和 Citadel 时也可能打印 `NullPointerException: in is null`。三相飞龙读取小写的 `_ground`，眼睛和龙甲由新网格直接绘制。
+
+## 重新生成模型与贴图
+
+仅重新制作美术资源时需要安装建模依赖。以下示例使用 PowerShell 和 Python 3.12。
 
 ```powershell
 uv venv --python 3.12 .work\venv
 uv pip install --python .work\venv\Scripts\python.exe -r requirements.txt
 $py = '.\.work\venv\Scripts\python.exe'
-& $py tools\build.py
-```
-
-只编译单版本可传参数：`python -B tools/build.py --block`（仅方块版）或 `python -B tools/build.py --sculpt`（仅写实版）。
-
-## 重新生成模型与贴图
-
-```powershell
 & $py atelier\patina.py
 & $py atelier\pack.py
 & $py atelier\export.py

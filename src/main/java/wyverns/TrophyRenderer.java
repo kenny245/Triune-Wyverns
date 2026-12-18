@@ -4,8 +4,7 @@ import com.github.alexthe666.iceandfire.client.IafClientSetup;
 import com.github.alexthe666.iceandfire.client.render.entity.RenderDragonSkull;
 import com.github.alexthe666.iceandfire.entity.EntityDragonSkull;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Quaternion;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -33,11 +32,12 @@ final class TrophyRenderer extends RenderDragonSkull {
         try {
             final boolean wall=skull.isOnWall();
             float size=getRenderSize(skull)/3f;
-            stack.m_85845_(new Quaternion(Vector3f.f_122223_,-180,true));
-            stack.m_85845_(new Quaternion(Vector3f.f_122224_,180-skull.getYaw(),true));
+            // Match Ice and Fire's positive X and negative Y axes on 1.20.1.
+            stack.m_252781_(Axis.f_252529_.m_252977_(-180));
+            stack.m_252781_(Axis.f_252392_.m_252977_(-180-skull.getYaw()));
             stack.m_85841_(size,size,size);
             stack.m_85837_(0,wall?-.245:-.196,wall?.006:.285);
-            if(wall)stack.m_85845_(new Quaternion(Vector3f.f_122223_,50,true));
+            if(wall)stack.m_252781_(Axis.f_252529_.m_252977_(50));
             var out=buffers.m_6299_(RenderType.m_110458_(skin.texture()));
             skin.mesh.trophy(stack,out,light,OverlayTexture.f_118083_,skull.getDragonStage());
         } finally {stack.m_85849_();}
