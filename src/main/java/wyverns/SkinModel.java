@@ -30,7 +30,7 @@ final class SkinModel extends TabulaModel {
 
     SkinModel(int type) throws IOException {
         super(TabulaModelHandlerHelper.loadTabulaModel("/assets/iceandfire/models/tabula/" +
-                        ELEMENTS[type]+"dragon/"+ELEMENTS[type]+"dragon_Ground"),
+                        ELEMENTS[type]+"dragon/"+ELEMENTS[type]+"dragon_ground"),
                 switch (type) {
                     case 0 -> new FireDragonTabulaModelAnimator();
                     case 1 -> new IceDragonTabulaModelAnimator();
@@ -62,8 +62,9 @@ final class SkinModel extends TabulaModel {
         variant = d.getVariant() >= 0 && d.getVariant() < 4 ? d.getVariant() : 0;
         eyes = d.shouldRenderEyes();
         male = d.isMale();
-        bones = d.isSkeletal();
         dead = d.isModelDead();
+        // I&F's death-stage threshold rounds down to zero for hatchlings.
+        bones = dead && d.isSkeletal();
         mounted = d.getRidingPlayer() != null;
         for (int i=0; i<SLOTS.length; i++) {
             armor[i] = Math.min(8, Math.max(0, d.getArmorOrdinal(d.m_6844_(SLOTS[i]))));
