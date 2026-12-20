@@ -124,9 +124,9 @@ Blockbench 工程按照 [BBModel 格式说明](https://blockbench.net/wiki/docs/
 
 ---
 
-## 开源协议 · License
+## 许可协议 · License
 
 本项目采用**代码与美术资源分离的双重许可**（详见 [LICENSE](LICENSE)）：
 
-- **源代码**（Java 模组代码、Python 建模/构建脚本与离线展厅前端）：**[MIT License](LICENSE)**
+- **源代码**（Java 模组代码、Python 建模/构建脚本与离线展厅前端）：**[MITNC-1.0](LICENSE)**
 - **原创 3D 模型、烘焙网格与贴图素材**（`.twm`、`.png`、`.bbmodel`、`.blend`、`.glb` 及展示图）：**[CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0）](https://creativecommons.org/licenses/by-nc-sa/4.0/)**
